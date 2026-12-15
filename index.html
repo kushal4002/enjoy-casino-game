@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0e1915">
+<title>Confidence Casino Live</title>
+<link rel="stylesheet" href="./styles.css?v=2">
+
+</head>
+<body>
+<div class="shell">
+  <header class="top">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">♠</span>
+      <div><h1>Confidence Casino Live</h1><p>Order Status Agent quiz · Virtual coins</p></div>
+    </div>
+    <div class="utilities">
+      <button id="sound" class="utility" aria-pressed="false">Enable sound</button>
+      <button id="rules-button" class="utility">Rules</button>
+      <button id="leave" class="utility" hidden>Leave room</button>
+    </div>
+  </header>
+  <p id="connection" class="live-tag" role="status"></p>
+  <main>
+    <div id="stats" class="stats" hidden>
+      <div class="stat"><span id="stat-label">Coins</span><strong id="coins"></strong></div>
+      <div class="stat"><span>Hand</span><strong id="hand"></strong></div>
+      <div class="stat"><span id="clock-label">Clock</span><strong id="clock"></strong></div>
+      <div class="stat"><span>Locked bets</span><strong id="locked"></strong></div>
+    </div>
+    <div class="game">
+      <section class="rail" aria-label="Casino table">
+        <div class="felt">
+          <div id="entry">
+            <div class="question"><h2 id="entry-heading">Find your table</h2><p id="entry-note" class="stage-note">Join the presenter’s room from your own device.</p></div>
+            <div id="entry-options" class="live-entry">
+              <form id="join">
+                <h3 id="join-heading">Join a room</h3>
+                <label id="code-field">Room code<input id="code" required maxlength="8" autocomplete="off" autocapitalize="characters"></label>
+                <label>Your name<input id="name" required maxlength="28" autocomplete="nickname"></label>
+                <button class="primary" type="submit">Take a seat</button>
+              </form>
+              <form id="create">
+                <h3>Host a room</h3>
+                <label>Seconds per hand<select id="seconds"><option>15</option><option selected>20</option><option>30</option><option>45</option><option>60</option></select></label>
+                <button class="primary" type="submit">Open live table</button>
+              </form>
+            </div>
+            <button id="solo" class="primary" type="button">Play solo</button>
+            <p id="file-help" class="live-line" hidden>Open the published GitHub Pages link to host or join a live room.</p>
+          </div>
+          <div id="table" hidden>
+            <div id="progress" class="progress" aria-hidden="true"></div>
+            <div class="question">
+              <div class="deal-label" id="category"></div>
+              <h2 id="prompt" tabindex="-1"></h2>
+              <p class="stage-note" id="status"></p>
+              <div id="invite" class="room-invite" hidden>
+                <span id="room-code" class="room-code"></span>
+                <label for="join-link">Invite link for players</label><br>
+                <input id="join-link" readonly>
+                <button id="copy" class="utility">Copy player invite</button>
+              </div>
+              <p id="clue" class="clue" hidden></p>
+            </div>
+            <div id="cards" class="cards" role="group" aria-label="Answer cards" hidden></div>
+            <fieldset id="wager" class="wager" hidden>
+              <legend>Choose your stake</legend>
+              <div id="chips" class="chips"></div>
+              <p id="bet-note" class="bet-note"></p>
+            </fieldset>
+            <div id="feedback" class="feedback" role="status" hidden></div>
+            <button id="action" class="primary" hidden></button>
+            <details id="review" class="review" hidden><summary>Review the 10 answers</summary><ol id="answer-key"></ol></details>
+          </div>
+          <p id="error" class="live-line bad" role="alert"></p>
+        </div>
+      </section>
+      <aside class="sidebar">
+        <section class="panel">
+          <h3>Live leaderboard</h3>
+          <p id="leader-note">Ranked by total points after each hand.</p>
+          <ol id="leaderboard" class="ledger" aria-label="Players ranked by points"></ol>
+        </section>
+        <section class="panel">
+          <h3>From the dealer</h3>
+          <p>Every player gets 1,000 coins. Bet higher when you’re confident. Faster correct answers earn more points and faster incorrect answers lose fewer.</p>
+        </section>
+      </aside>
+    </div>
+  </main>
+  <footer>Live rooms connect players to the host’s browser. Keep the host tab open during play.</footer>
+</div>
+<dialog id="rules">
+  <h2>How to play</h2>
+  <p>Choose an answer and stake 0, 50, 100, or 200 coins. A correct answer adds the stake to your coin balance. An incorrect answer deducts it.</p>
+  <p>Points determine rank. Correct answers earn positive points. Incorrect or missed answers lose points. A larger stake raises the stakes of your score, and faster answers improve it. A small seat-number fraction breaks any ties, including ties in cumulative points.</p>
+  <p>In Double Down hands, the dealer opens a second window with a clue. You can adjust your answer and lower, hold, or double your opening stake. Both response times count. If you leave your opening bet alone, it stands.</p>
+  <form method="dialog" class="dialog-buttons"><button class="utility">Back to table</button></form>
+</dialog>
+<script src="./questions.js" defer></script>
+<script src="./room.js" defer></script>
+<script src="./game.js?v=2" defer></script>
+
+</body>
+</html>
